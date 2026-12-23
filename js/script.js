@@ -81,23 +81,28 @@ const NO_PHOTO_FALLBACK =
 
 function setProductImageWithFallback(imgEl, src) {
   if (!imgEl) return;
-  // Database image paths belong to InfinityFree, not GitHub Pages.
-  if (src && !/^(?:https?:|data:|blob:)/i.test(String(src))) {
-    const clean = String(src).replace(/^\.\//, "").replace(/^\/+/g, "");
-    src = "https://wartenpancong.great-site.net/user/" + clean;
+
+  // Path dari database seperti assets/uploads/foto.jpg berada di root hosting.
+  // Jangan tambahkan /user/ karena akan membuat URL gambar menjadi salah.
+  const IMAGE_BASE = "https://wartenpancong.great-site.net/";
+  let imageUrl = "";
+
+  if (src && /^(?:https?:|data:|blob:)/i.test(String(src).trim())) {
+    imageUrl = String(src).trim();
+  } else if (src && String(src).trim()) {
+    const cleanPath = String(src)
+      .trim()
+      .replace(/\\/g, "/")
+      .replace(/^\.\//, "")
+      .replace(/^\/+/, "");
+    imageUrl = IMAGE_BASE + cleanPath;
   }
-  let triedDefault = false;
+
   imgEl.onerror = () => {
-    const currentSrc = imgEl.getAttribute("src") || "";
-    if (!triedDefault && !currentSrc.endsWith("assets/pancong-lumer.jpeg")) {
-      triedDefault = true;
-      imgEl.src = "https://wartenpancong.great-site.net/user/assets/pancong-lumer.jpeg";
-      return;
-    }
     imgEl.onerror = null;
     imgEl.src = NO_PHOTO_FALLBACK;
   };
-  imgEl.src = src || "https://wartenpancong.great-site.net/user/assets/pancong-lumer.jpeg";
+  imgEl.src = imageUrl || NO_PHOTO_FALLBACK;
 }
 
 function getProductImage(product) {
