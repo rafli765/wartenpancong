@@ -1,0 +1,12 @@
+PANCONG WARTEN - PAKET WEB USER GITHUB PAGES
+
+1. Buka ZIP ini, masuk folder pancong_user_github.
+2. Upload ISI folder tersebut ke ROOT repository GitHub rafli765/wartenpancong (index.html, css, js, assets). Replace file lama jika diminta. Jangan upload folder pembungkus pancong_user_github sebagai satu folder.
+3. Di GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save. Tunggu deployment selesai.
+4. WAJIB update backend: upload file backend-update/php/config.php ke folder htdocs/php/ di InfinityFree dan replace config.php lama. Jangan hapus .env atau file database. Backup config.php lama dahulu.
+5. Buka https://rafli765.github.io/wartenpancong/ lalu tekan Ctrl+F5.
+
+API tetap berjalan di InfinityFree: https://wartenpancong.great-site.net/php/
+Foto menu tetap dibaca dari folder /user/assets/ di InfinityFree.
+
+PENTING: GitHub Pages hanya hosting frontend. File PHP tidak dijalankan oleh GitHub Pages. Jangan pindahkan file PHP ke GitHub Pages.
